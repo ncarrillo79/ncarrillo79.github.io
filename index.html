@@ -1,0 +1,368 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Norma Carrillo - Dev, Data & Automatizacion</title>
+<style>
+  :root{--bg:#0d1117;--bg2:#131a24;--card:#172131;--txt:#e6edf3;--muted:#9fb0c3;--accent:#3ea6ff;--accent2:#9b5cff;--grad:linear-gradient(120deg,#3ea6ff,#9b5cff)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+  .btn{display:inline-block;padding:14px 28px;border-radius:40px;background:var(--grad);color:#fff;font-weight:600;transition:.25s;border:none;cursor:pointer}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(62,166,255,.35)}
+  .btn-ghost{background:transparent;border:1px solid #2a3a4f}
+  header{position:sticky;top:0;z-index:50;background:rgba(13,17,23,.85);backdrop-filter:blur(10px);border-bottom:1px solid #1c2734}
+  nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+  .logo{font-weight:800;font-size:1.25rem;white-space:nowrap}
+  .logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav ul{display:flex;gap:22px;list-style:none}
+  nav ul a{color:var(--muted);font-size:.95rem;transition:.2s}
+  nav ul a:hover{color:var(--txt)}
+  .controls{display:flex;gap:8px;align-items:center}
+  .seg{display:flex;border:1px solid #28384c;border-radius:30px;overflow:hidden}
+  .seg button{background:transparent;color:var(--muted);border:none;padding:7px 12px;cursor:pointer;font-size:.8rem;transition:.2s}
+  .seg button.active{background:var(--grad);color:#fff}
+  @media(max-width:980px){nav ul{display:none}}
+  @media(max-width:600px){.logo{font-size:1rem}.seg button{padding:6px 9px;font-size:.72rem}}
+  .hero{padding:90px 0 70px;text-align:center;position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 50% -10%,rgba(62,166,255,.25),transparent),radial-gradient(500px 300px at 80% 30%,rgba(155,92,255,.18),transparent);z-index:-1}
+  .hero small{color:var(--accent);font-weight:600;letter-spacing:1px;text-transform:uppercase}
+  .hero h1{font-size:3rem;line-height:1.15;margin:14px 0 18px}
+  .hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);max-width:660px;margin:0 auto 32px;font-size:1.1rem}
+  .hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  @media(max-width:600px){.hero h1{font-size:2.1rem}}
+  section{padding:70px 0}
+  .sec-head{text-align:center;max-width:660px;margin:0 auto 46px}
+  .sec-head h2{font-size:2.1rem;margin-bottom:10px}
+  .sec-head p{color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+  .card{background:var(--card);border:1px solid #1f2a3a;border-radius:16px;padding:28px;transition:.25s}
+  .card:hover{transform:translateY(-6px);border-color:var(--accent)}
+  .card .ico{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font-size:1.5rem;background:rgba(62,166,255,.12);margin-bottom:16px}
+  .card h3{font-size:1.15rem;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.95rem}
+  .proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+  .proj-card{background:var(--card);border:1px solid #1f2a3a;border-radius:16px;overflow:hidden;transition:.25s}
+  .proj-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+  .proj-img{height:170px;background:var(--grad);display:grid;place-items:center;font-size:2.6rem;color:#fff}
+  .proj-body{padding:22px}
+  .proj-body h3{margin-bottom:8px}
+  .proj-body p{color:var(--muted);font-size:.93rem;margin-bottom:14px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:.75rem;padding:4px 12px;border-radius:30px;background:rgba(155,92,255,.14);color:#c8a8ff}
+  .wip-badge{display:inline-block;font-size:.72rem;padding:3px 10px;border-radius:20px;background:rgba(255,180,0,.12);color:#ffb400;border:1px solid rgba(255,180,0,.3);margin-bottom:10px}
+  .proj-link{display:inline-block;margin-top:14px;font-size:.8rem;color:var(--accent);border:1px solid var(--accent);border-radius:20px;padding:4px 14px;transition:.2s}
+  .proj-link:hover{background:var(--accent);color:#0d1117}
+  .skills{background:var(--bg2)}
+  .chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .chip{padding:10px 20px;border:1px solid #28384c;border-radius:30px;color:var(--muted);transition:.2s}
+  .chip:hover{color:var(--txt);border-color:var(--accent)}
+  .exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+  .exp-card{background:var(--card);border:1px solid #1f2a3a;border-radius:16px;padding:26px}
+  .exp-card .role{color:var(--accent);font-weight:600;font-size:.85rem;text-transform:uppercase;letter-spacing:.5px}
+  .exp-card h3{margin:6px 0 4px}
+  .exp-card .meta{color:var(--muted);font-size:.85rem;margin-bottom:12px}
+  .exp-card p{color:var(--muted);font-size:.93rem}
+  .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+  .quote{background:var(--card);border:1px solid #1f2a3a;border-radius:16px;padding:26px}
+  .quote p{color:var(--muted);font-style:italic;margin-bottom:16px}
+  .who{display:flex;align-items:center;gap:12px}
+  .who .av{width:42px;height:42px;border-radius:50%;background:var(--grad)}
+  .who strong{display:block}.who span{color:var(--muted);font-size:.85rem}
+  .contact{text-align:center;background:var(--bg2);border-top:1px solid #1c2734}
+  .contact h2{font-size:2.2rem;margin-bottom:14px}
+  .contact p{color:var(--muted);margin-bottom:28px}
+  .social{display:flex;gap:18px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+  .social a{min-width:46px;height:46px;padding:0 16px;border-radius:12px;display:grid;place-items:center;background:var(--card);border:1px solid #28384c;transition:.2s;font-size:.9rem}
+  .social a:hover{border-color:var(--accent);transform:translateY(-3px)}
+  footer{text-align:center;padding:30px;color:var(--muted);font-size:.85rem;border-top:1px solid #1c2734}
+  [data-only="freelance"]{display:none}[data-only="empleo"]{display:none}
+  body[data-mode="freelance"] [data-only="freelance"]{display:revert}
+  body[data-mode="empleo"] [data-only="empleo"]{display:revert}
+  body[data-mode="freelance"] section[data-only="freelance"],body[data-mode="empleo"] section[data-only="empleo"]{display:block}
+</style>
+</head>
+<body data-mode="empleo" data-lang="es">
+<header><div class="wrap"><nav>
+  <div class="logo">Norma<span>Carrillo</span></div>
+  <ul>
+    <li><a href="#sobre" data-i="nav_about">Sobre mi</a></li>
+    <li><a href="#hago" data-i="nav_do">Que hago</a></li>
+    <li><a href="#proyectos" data-i="nav_projects">Proyectos</a></li>
+    <li><a href="#stack" data-i="nav_stack">Stack</a></li>
+    <li data-only="empleo"><a href="#experiencia" data-i="nav_exp">Experiencia</a></li>
+    <li data-only="freelance"><a href="#clientes" data-i="nav_clients">Clientes</a></li>
+    <li><a href="#contacto" data-i="nav_contact">Contacto</a></li>
+  </ul>
+  <div class="controls">
+    <div class="seg" id="modeSeg">
+      <button data-mode="empleo" data-i="mode_job">Empleo</button>
+      <button data-mode="freelance" data-i="mode_free">Freelance</button>
+    </div>
+    <div class="seg" id="langSeg">
+      <button data-lang="es">ES</button>
+      <button data-lang="pt">PT</button>
+      <button data-lang="en">EN</button>
+    </div>
+  </div>
+</nav></div></header>
+<section class="hero" id="sobre"><div class="wrap">
+  <small data-i="hero_kicker">Desarrollo</small>
+  <h1 data-i="hero_title">Ingeniera Industrial y <span data-i="hero_title_hl">desarrolladora</span> enfocada en datos</h1>
+  <p data-i="hero_text"></p>
+  <div class="cta">
+    <a href="#proyectos" class="btn" data-i="hero_cta1">Ver proyectos</a>
+    <a href="#contacto" class="btn btn-ghost" data-i="hero_cta2">Contactame</a>
+  </div>
+</div></section>
+<section id="hago"><div class="wrap">
+  <div class="sec-head"><h2 data-i="do_h">Que hago</h2><p data-i="do_p"></p></div>
+  <div class="grid">
+    <div class="card"><div class="ico">&#x1F40D;</div><h3 data-i="s1h">Python</h3><p data-i="s1p"></p></div>
+    <div class="card"><div class="ico">&#x1F4CA;</div><h3 data-i="s2h">Power BI</h3><p data-i="s2p"></p></div>
+    <div class="card"><div class="ico">&#x1F9E9;</div><h3 data-i="s3h">Power Platform</h3><p data-i="s3p"></p></div>
+    <div class="card"><div class="ico">&#x269B;&#xFE0F;</div><h3 data-i="s4h">Desarrollo Web</h3><p data-i="s4p"></p></div>
+    <div class="card"><div class="ico">&#x1F9EA;</div><h3 data-i="s5h">Testing</h3><p data-i="s5p"></p></div>
+    <div class="card"><div class="ico">&#x2699;&#xFE0F;</div><h3 data-i="s6h">Optimizacion</h3><p data-i="s6p"></p></div>
+  </div>
+</div></section><section id="proyectos" class="skills"><div class="wrap">
+  <div class="sec-head"><h2 data-i="pj_h">Proyectos</h2><p data-i="pj_p"></p></div>
+  <div class="proj">
+    <div class="proj-card">
+      <div class="proj-img">&#x1F3E5;</div>
+      <div class="proj-body">
+        <h3 data-i="p1h">Clinica Inteligente</h3>
+        <p data-i="p1p"></p>
+        <div class="tags"><span class="tag">Node.js</span><span class="tag">MongoDB</span><span class="tag">Vue 3</span><span class="tag">Docker</span><span class="tag">JWT</span></div>
+        <a href="https://github.com/ncarrillo79/clinica-inteligente" target="_blank" rel="noopener" class="proj-link" data-i="p_github">Ver en GitHub</a>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-img">&#x1F354;</div>
+      <div class="proj-body">
+        <h3 data-i="p2h">Sistema de Cocina</h3>
+        <p data-i="p2p"></p>
+        <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Google Sheets</span><span class="tag">ESC/POS</span></div>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-img">&#x1F4CA;</div>
+      <div class="proj-body">
+        <span class="wip-badge" data-i="wip_label">En desarrollo</span>
+        <h3 data-i="p3h">Dashboards Power BI</h3>
+        <p data-i="p3p"></p>
+        <div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">SharePoint</span></div>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-img">&#x1F9E9;</div>
+      <div class="proj-body">
+        <span class="wip-badge" data-i="wip_label">En desarrollo</span>
+        <h3 data-i="p4h">Automatizacion Power Platform</h3>
+        <p data-i="p4p"></p>
+        <div class="tags"><span class="tag">Power Apps</span><span class="tag">Power Automate</span><span class="tag">Python</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+<section id="stack"><div class="wrap">
+  <div class="sec-head"><h2 data-i="st_h">Mi stack</h2><p data-i="st_p"></p></div>
+  <div class="chips">
+    <span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">SQL</span>
+    <span class="chip">Node.js</span><span class="chip">React</span><span class="chip">Java / Spring Boot</span>
+    <span class="chip">Power BI</span><span class="chip">Power Apps</span><span class="chip">Power Automate</span>
+    <span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Cypress</span>
+    <span class="chip">Jest</span><span class="chip">Docker</span><span class="chip">Git</span>
+  </div>
+</div></section>
+<section id="experiencia" class="skills" data-only="empleo"><div class="wrap">
+  <div class="sec-head"><h2 data-i="ex_h">Experiencia profesional</h2><p data-i="ex_p"></p></div>
+  <div class="exp">
+    <div class="exp-card"><div class="role">2024 - Presente</div><h3 data-i="e1h">Asistente de Datos / Desarrolladora de Automatizacion</h3><div class="meta">TechnipFMC - Rio de Janeiro</div><p data-i="e1p"></p></div>
+    <div class="exp-card"><div class="role">2021 - 2022</div><h3 data-i="e2h">Desarrolladora Front-End Jr</h3><div class="meta">CrediHome - Rio de Janeiro</div><p data-i="e2p"></p></div>
+    <div class="exp-card"><div class="role">2021 - 2022</div><h3 data-i="e3h">Instructora de Programacion</h3><div class="meta">Toti - Remoto</div><p data-i="e3p"></p></div>
+    <div class="exp-card"><div class="role">2006 - 2013</div><h3 data-i="e4h">Ingenieria Industrial</h3><div class="meta" data-i="e4m">Proyectos internacionales</div><p data-i="e4p"></p></div>
+  </div>
+</div></section>
+<section id="clientes" class="skills" data-only="freelance"><div class="wrap">
+  <div class="sec-head"><h2 data-i="cl_h">Lo que dicen mis clientes</h2><p data-i="cl_p"></p></div>
+  <div class="quotes">
+    <div class="quote"><p data-i="q1"></p><div class="who"><div class="av"></div><div><strong data-i="q1n">Nombre Cliente</strong><span data-i="q1r">Gerente de Operaciones</span></div></div></div>
+    <div class="quote"><p data-i="q2"></p><div class="who"><div class="av"></div><div><strong data-i="q2n">Nombre Cliente</strong><span data-i="q2r">Directora Comercial</span></div></div></div>
+    <div class="quote"><p data-i="q3"></p><div class="who"><div class="av"></div><div><strong data-i="q3n">Nombre Cliente</strong><span data-i="q3r">Fundador de Startup</span></div></div></div>
+  </div>
+</div></section>
+<section id="contacto" class="contact"><div class="wrap">
+  <h2 data-i="ct_h">Conversamos?</h2>
+  <p data-i="ct_p"></p>
+  <a href="mailto:ncarrillo79@gmail.com" class="btn" data-i="ct_btn">Enviar correo</a>
+  <div class="social">
+    <a href="https://www.linkedin.com/in/norma-carrillo-0280983b" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
+    <a href="https://github.com/ncarrillo79" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+    <a href="https://wa.me/5521965012400" target="_blank" rel="noopener" aria-label="WhatsApp">WhatsApp</a>
+    <a href="mailto:ncarrillo79@gmail.com" aria-label="Email">Email</a>
+  </div>
+</div></section>
+<footer data-i="footer">2026 Norma Carrillo</footer><script>
+const T={
+es:{
+  nav_about:"Sobre mi",nav_do:"Que hago",nav_projects:"Proyectos",nav_stack:"Stack",nav_exp:"Experiencia",nav_clients:"Clientes",nav_contact:"Contacto",
+  mode_job:"Empleo",mode_free:"Freelance",
+  hero_kicker:"Desarrollo - Datos - Automatizacion",
+  hero_title_hl:"desarrolladora",
+  hero_title:"Ingeniera Industrial y desarrolladora enfocada en datos y automatizacion",
+  hero_text_empleo:"Combino mi experiencia en optimizacion de procesos con Python, Power Platform y Power BI para convertir tareas manuales en automatizaciones y datos en decisiones. Actualmente en TechnipFMC, en transicion avanzada a TI y abierta a nuevas oportunidades.",
+  hero_text_freelance:"Te ayudo a transformar procesos manuales en automatizaciones y tus datos dispersos en dashboards claros. Desarrollo soluciones con Python, Power Platform, Power BI y React, de forma remota.",
+  hero_cta1:"Ver proyectos",hero_cta2_empleo:"Contactame",hero_cta2_free:"Solicita un presupuesto",
+  do_h:"Que hago",do_p:"Soluciones de punta a punta: del analisis de datos a la automatizacion de operaciones.",
+  s1h:"Python y Automatizacion",s1p:"Scripts para integrar sistemas, limpiar datos y eliminar tareas repetitivas.",
+  s2h:"Power BI",s2p:"Dashboards interactivos que convierten datos operativos en informacion accionable.",
+  s3h:"Power Platform",s3p:"Apps low-code y flujos automatizados integrados a Microsoft 365.",
+  s4h:"Desarrollo Web",s4p:"Interfaces con React y Node.js, con pruebas automatizadas.",
+  s5h:"Testing",s5p:"Pruebas E2E con Cypress y unitarias con Jest para productos confiables.",
+  s6h:"Optimizacion de procesos",s6p:"Vision de ingenieria industrial aplicada a flujos logisticos y operativos.",
+  pj_h:"Proyectos",pj_p:"Proyectos reales en produccion y en desarrollo.",
+  p1h:"Clinica Inteligente — Sistema Medico Full Stack",p1p:"Sistema completo de agendamiento medico con prediccion de riesgo de no-show basada en datos climaticos. Autenticacion JWT, transacciones atomicas MongoDB, CI/CD con GitHub Actions y deploy con Docker.",
+  p2h:"Sistema de Cocina — Pedidos en Tiempo Real",p2p:"Sistema de gestion de pedidos para hamburgueseria del interior de Sao Paulo. WhatsApp → Google Sheets → Kanban con alerta sonora e impresion automatica. Sin base de datos. En produccion con 48+ pedidos reales.",
+  p3h:"Dashboards de Flota Offshore — Power BI",p3p:"Paneles operacionales en Power BI para monitoreo de flota y procesos en tiempo real. Integrados con SharePoint y Python.",
+  p4h:"Automatizacion con Power Platform",p4p:"Apps y flujos automatizados con Power Apps y Power Automate para optimizar procesos logisticos y operativos offshore.",
+  p_github:"Ver en GitHub",wip_label:"En desarrollo",
+  st_h:"Mi stack tecnologico",st_p:"Herramientas con las que construyo soluciones de datos y automatizacion.",
+  ex_h:"Experiencia profesional",ex_p:"Mi trayectoria combinando ingenieria, datos y desarrollo.",
+  e1h:"Asistente de Datos",e1p:"Scripts en Python, apps y flujos con Power Platform, y dashboards criticos en Power BI para monitoreo de flota.",
+  e2h:"Desarrolladora Front-End Jr",e2p:"Interfaces con ReactJS y Node.js, pruebas con Cypress y pruebas unitarias e integracion.",
+  e3h:"Instructora de Programacion",e3p:"Ensenanza de logica de programacion, JavaScript, HTML y CSS.",
+  e4h:"Ingenieria Industrial",e4m:"Proyectos internacionales",e4p:"Gestion de procesos productivos, control de calidad y optimizacion de recursos.",
+  cl_h:"Lo que dicen mis clientes",cl_p:"Reemplaza con testimonios reales cuando los tengas.",
+  q1:"Entrego el dashboard antes de lo previsto y la calidad supero nuestras expectativas.",q1n:"Nombre Cliente",q1r:"Gerente de Operaciones",
+  q2:"La automatizacion que desarrollo nos ahorra horas cada semana. Profesional y clara.",q2n:"Nombre Cliente",q2r:"Directora Comercial",
+  q3:"Excelente comunicacion durante todo el proyecto. La web quedo moderna y rapida.",q3n:"Nombre Cliente",q3r:"Fundador de Startup",
+  ct_h:"Conversamos?",
+  ct_p_empleo:"Estoy abierta a nuevas oportunidades en desarrollo, datos y automatizacion. Escribeme y te respondo.",
+  ct_p_free:"Cuentame que necesitas y te respondo con una propuesta. Atiendo proyectos de forma remota.",
+  ct_btn_empleo:"Enviar correo",ct_btn_free:"Solicita un presupuesto",
+  footer:"2026 Norma Carrillo - Desarrollo, Datos y Automatizacion."
+},
+pt:{
+  nav_about:"Sobre mim",nav_do:"O que faco",nav_projects:"Projetos",nav_stack:"Stack",nav_exp:"Experiencia",nav_clients:"Clientes",nav_contact:"Contato",
+  mode_job:"Emprego",mode_free:"Freelance",
+  hero_kicker:"Desenvolvimento - Dados - Automacao",
+  hero_title_hl:"desenvolvedora",
+  hero_title:"Engenheira Industrial e desenvolvedora focada em dados e automacao",
+  hero_text_empleo:"Combino minha experiencia em otimizacao de processos com Python, Power Platform e Power BI para transformar tarefas manuais em automacoes e dados em decisoes. Atualmente na TechnipFMC, em transicao avancada para TI e aberta a novas oportunidades.",
+  hero_text_freelance:"Ajudo voce a transformar processos manuais em automacoes e dados dispersos em dashboards claros. Desenvolvo solucoes com Python, Power Platform, Power BI e React, de forma remota.",
+  hero_cta1:"Ver projetos",hero_cta2_empleo:"Fale comigo",hero_cta2_free:"Solicite um orcamento",
+  do_h:"O que faco",do_p:"Solucoes de ponta a ponta: da analise de dados a automacao de operacoes.",
+  s1h:"Python e Automacao",s1p:"Scripts para integrar sistemas, limpar dados e eliminar tarefas repetitivas.",
+  s2h:"Power BI",s2p:"Dashboards interativos que transformam dados operacionais em informacao acionavel.",
+  s3h:"Power Platform",s3p:"Apps low-code e fluxos automatizados integrados ao Microsoft 365.",
+  s4h:"Desenvolvimento Web",s4p:"Interfaces com React e Node.js, com testes automatizados.",
+  s5h:"Testes",s5p:"Testes E2E com Cypress e unitarios com Jest para produtos confiaveis.",
+  s6h:"Otimizacao de processos",s6p:"Visao de engenharia industrial aplicada a fluxos logisticos e operacionais.",
+  pj_h:"Projetos",pj_p:"Projetos reais em producao e em desenvolvimento.",
+  p1h:"Clinica Inteligente — Sistema Medico Full Stack",p1p:"Sistema completo de agendamento medico com predicao de risco de no-show baseada em dados climaticos. Autenticacao JWT, transacoes atomicas MongoDB, CI/CD com GitHub Actions e deploy com Docker.",
+  p2h:"Sistema de Cozinha — Pedidos em Tempo Real",p2p:"Sistema de gestao de pedidos para hamburgueria do interior de Sao Paulo. WhatsApp → Google Sheets → Kanban com alerta sonoro e impressao automatica. Sem banco de dados. Em producao com 48+ pedidos reais.",
+  p3h:"Dashboards de Frota Offshore — Power BI",p3p:"Paineis operacionais em Power BI para monitoramento de frota e processos em tempo real. Integrados com SharePoint e Python.",
+  p4h:"Automacao com Power Platform",p4p:"Apps e fluxos automatizados com Power Apps e Power Automate para otimizar processos logisticos e operacionais offshore.",
+  p_github:"Ver no GitHub",wip_label:"Em desenvolvimento",
+  st_h:"Meu stack tecnologico",st_p:"Ferramentas com as quais construo solucoes de dados e automacao.",
+  ex_h:"Experiencia profissional",ex_p:"Minha trajetoria unindo engenharia, dados e desenvolvimento.",
+  e1h:"Assistente de Dados",e1p:"Scripts em Python, apps e fluxos com Power Platform, e dashboards criticos em Power BI para monitoramento de frota.",
+  e2h:"Desenvolvedora Front-End Jr",e2p:"Interfaces com ReactJS e Node.js, testes com Cypress e testes unitarios e de integracao.",
+  e3h:"Instrutora de Programacao",e3p:"Ensino de logica de programacao, JavaScript, HTML e CSS.",
+  e4h:"Engenharia Industrial",e4m:"Projetos internacionais",e4p:"Gestao de processos produtivos, controle de qualidade e otimizacao de recursos.",
+  cl_h:"O que dizem meus clientes",cl_p:"Substitua por depoimentos reais quando tiver.",
+  q1:"Entregou o dashboard antes do prazo e a qualidade superou nossas expectativas.",q1n:"Nome Cliente",q1r:"Gerente de Operacoes",
+  q2:"A automacao que desenvolveu nos poupa horas por semana. Profissional e clara.",q2n:"Nome Cliente",q2r:"Diretora Comercial",
+  q3:"Excelente comunicacao durante todo o projeto. O site ficou moderno e rapido.",q3n:"Nome Cliente",q3r:"Fundador de Startup",
+  ct_h:"Vamos conversar?",
+  ct_p_empleo:"Estou aberta a novas oportunidades em desenvolvimento, dados e automacao. Me escreva e te respondo.",
+  ct_p_free:"Conte o que precisa e responderei com uma proposta. Atendo projetos de forma remota.",
+  ct_btn_empleo:"Enviar e-mail",ct_btn_free:"Solicite um orcamento",
+  footer:"2026 Norma Carrillo - Desenvolvimento, Dados e Automacao."
+},
+en:{
+  nav_about:"About",nav_do:"What I do",nav_projects:"Projects",nav_stack:"Stack",nav_exp:"Experience",nav_clients:"Clients",nav_contact:"Contact",
+  mode_job:"Job",mode_free:"Freelance",
+  hero_kicker:"Development - Data - Automation",
+  hero_title_hl:"developer",
+  hero_title:"Industrial Engineer and developer focused on data and automation",
+  hero_text_empleo:"I combine my process optimization background with Python, Power Platform, and Power BI to turn manual tasks into automations and data into decisions. Currently at TechnipFMC, in an advanced transition to IT and open to new opportunities.",
+  hero_text_freelance:"I help you transform manual processes into automations and scattered data into clear dashboards. I build solutions with Python, Power Platform, Power BI, and React, fully remote.",
+  hero_cta1:"View projects",hero_cta2_empleo:"Contact me",hero_cta2_free:"Request a quote",
+  do_h:"What I do",do_p:"End-to-end solutions: from data analysis to operations automation.",
+  s1h:"Python and Automation",s1p:"Scripts to integrate systems, clean data, and eliminate repetitive tasks.",
+  s2h:"Power BI",s2p:"Interactive dashboards that turn operational data into actionable insights.",
+  s3h:"Power Platform",s3p:"Low-code apps and automated flows integrated with Microsoft 365.",
+  s4h:"Web Development",s4p:"Interfaces with React and Node.js, with automated testing.",
+  s5h:"Testing",s5p:"E2E tests with Cypress and unit tests with Jest for reliable products.",
+  s6h:"Process Optimization",s6p:"Industrial engineering vision applied to logistics and operational flows.",
+  pj_h:"Projects",pj_p:"Real projects in production and in progress.",
+  p1h:"Clinica Inteligente — Full Stack Medical System",p1p:"Full stack medical appointment system with no-show risk prediction based on weather data. JWT auth, atomic MongoDB transactions, CI/CD with GitHub Actions, and Docker deployment.",
+  p2h:"Kitchen Order System — Real-Time",p2p:"Real-time order management for a restaurant in Sao Paulo. WhatsApp → Google Sheets → Kitchen Kanban with sound alerts and auto-printing. No database. Live in production with 48+ real orders.",
+  p3h:"Offshore Fleet Dashboards — Power BI",p3p:"Operational Power BI dashboards for real-time fleet and process monitoring. Integrated with SharePoint and Python.",
+  p4h:"Power Platform Automation",p4p:"Apps and automated flows with Power Apps and Power Automate to optimize offshore logistics and operational processes.",
+  p_github:"View on GitHub",wip_label:"In progress",
+  st_h:"My tech stack",st_p:"Tools I use to build data and automation solutions.",
+  ex_h:"Professional experience",ex_p:"My journey combining engineering, data, and development.",
+  e1h:"Data Assistant / Automation Developer",e1p:"Python scripts, Power Platform apps and flows, and critical Power BI dashboards for fleet monitoring.",
+  e2h:"Junior Front-End Developer",e2p:"Interfaces with ReactJS and Node.js, testing with Cypress, unit and integration tests.",
+  e3h:"Programming Instructor",e3p:"Teaching programming logic, JavaScript, HTML and CSS.",
+  e4h:"Industrial Engineering",e4m:"International projects",e4p:"Production process management, quality control, and resource optimization.",
+  cl_h:"What my clients say",cl_p:"Replace with real testimonials when you have them.",
+  q1:"Delivered the dashboard ahead of schedule and the quality exceeded our expectations.",q1n:"Client Name",q1r:"Operations Manager",
+  q2:"The automation she developed saves us hours every week. Professional and clear.",q2n:"Client Name",q2r:"Commercial Director",
+  q3:"Excellent communication throughout the project. The website turned out modern and fast.",q3n:"Client Name",q3r:"Startup Founder",
+  ct_h:"Let's talk?",
+  ct_p_empleo:"I'm open to new opportunities in development, data, and automation. Write to me and I'll get back to you.",
+  ct_p_free:"Tell me what you need and I'll reply with a proposal. I work on projects remotely.",
+  ct_btn_empleo:"Send email",ct_btn_free:"Request a quote",
+  footer:"2026 Norma Carrillo - Development, Data and Automation."
+}
+};
+
+function render(lang, mode) {
+  const t = T[lang];
+  document.querySelectorAll('[data-i]').forEach(el => {
+    const key = el.getAttribute('data-i');
+    const modeKey = key + '_' + (mode === 'empleo' ? 'empleo' : 'free');
+    const val = t[modeKey] !== undefined ? t[modeKey] : t[key];
+    if (val === undefined) return;
+    el.innerHTML = val;
+  });
+}
+
+const modeSeg = document.getElementById('modeSeg');
+const langSeg = document.getElementById('langSeg');
+
+modeSeg.querySelectorAll('button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const mode = btn.dataset.mode;
+    document.body.dataset.mode = mode;
+    modeSeg.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
+    render(document.body.dataset.lang, mode);
+  });
+});
+
+langSeg.querySelectorAll('button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const lang = btn.dataset.lang;
+    document.body.dataset.lang = lang;
+    langSeg.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
+    render(lang, document.body.dataset.mode);
+  });
+});
+
+(function init() {
+  const lang = document.body.dataset.lang;
+  const mode = document.body.dataset.mode;
+  modeSeg.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+  langSeg.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  render(lang, mode);
+})();
+</script>
+</body>
+</html>
